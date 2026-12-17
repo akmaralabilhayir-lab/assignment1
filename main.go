@@ -2,12 +2,35 @@ package main
 
 import (
 	"fmt"
+
 	"github.com/akmaralabilhayir-lab/assignment1/library"
+	"github.com/akmaralabilhayir-lab/assignment1/shapes"
 )
 
 func main() {
 	lib := library.NewLibrary()
-	libraryMenu(lib)
+
+	for {
+		fmt.Println("\nAssignment 1")
+		fmt.Println("1. Library")
+		fmt.Println("2. Shapes")
+		fmt.Println("0. Exit")
+
+		var choice int
+		fmt.Print("Choose an option: ")
+		fmt.Scan(&choice)
+
+		switch choice {
+		case 1:
+			libraryMenu(lib)
+		case 2:
+			showShapes()
+		case 0:
+			return
+		default:
+			fmt.Println("Unknown option")
+		}
+	}
 }
 
 func libraryMenu(lib *library.Library) {
@@ -92,5 +115,38 @@ func libraryMenu(lib *library.Library) {
 		default:
 			fmt.Println("Unknown option")
 		}
+	}
+}
+
+func showShapes() {
+	shapeList := []shapes.Shape{
+		shapes.Rectangle{Width: 3, Height: 4},
+		shapes.Circle{Radius: 1},
+		shapes.Square{Side: 2},
+		shapes.Triangle{SideA: 3, SideB: 4, SideC: 5},
+	}
+
+	for _, shape := range shapeList {
+		fmt.Printf(
+			"%s area: %.2f perimeter: %.2f\n",
+			shapeName(shape),
+			shape.Area(),
+			shape.Perimeter(),
+		)
+	}
+}
+
+func shapeName(shape shapes.Shape) string {
+	switch shape.(type) {
+	case shapes.Rectangle:
+		return "Rectangle"
+	case shapes.Circle:
+		return "Circle"
+	case shapes.Square:
+		return "Square"
+	case shapes.Triangle:
+		return "Triangle"
+	default:
+		return "Unknown"
 	}
 }
