@@ -3,17 +3,25 @@ package main
 import (
 	"fmt"
 
+	"github.com/akmaralabilhayir-lab/assignment1/bank"
 	"github.com/akmaralabilhayir-lab/assignment1/library"
 	"github.com/akmaralabilhayir-lab/assignment1/shapes"
 )
 
 func main() {
+
 	lib := library.NewLibrary()
+
+	account := &bank.BankAccount{
+		AccountNumber: "A1",
+		HolderName:    "Akmaral",
+	}
 
 	for {
 		fmt.Println("\nAssignment 1")
 		fmt.Println("1. Library")
 		fmt.Println("2. Shapes")
+		fmt.Println("3. Bank")
 		fmt.Println("0. Exit")
 
 		var choice int
@@ -25,6 +33,8 @@ func main() {
 			libraryMenu(lib)
 		case 2:
 			showShapes()
+		case 3:
+			bankMenu(account)
 		case 0:
 			return
 		default:
@@ -148,5 +158,68 @@ func shapeName(shape shapes.Shape) string {
 		return "Triangle"
 	default:
 		return "Unknown"
+	}
+}
+
+func bankMenu(account *bank.BankAccount) {
+	for {
+		fmt.Println("\nBank Account")
+		fmt.Println("1. Deposit")
+		fmt.Println("2. Withdraw")
+		fmt.Println("3. Balance")
+		fmt.Println("4. Transaction history")
+		fmt.Println("0. Back")
+
+		var choice int
+		fmt.Print("Choose an option: ")
+		fmt.Scan(&choice)
+
+		switch choice {
+		case 1:
+			var amount float64
+
+			fmt.Print("Deposit amount: ")
+			fmt.Scan(&amount)
+
+			err := account.Deposit(amount)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Deposit successful")
+			}
+
+		case 2:
+			var amount float64
+
+			fmt.Print("Withdrawal amount: ")
+			fmt.Scan(&amount)
+
+			err := account.Withdraw(amount)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Withdrawal successful")
+			}
+
+		case 3:
+			fmt.Printf("Balance: %.2f\n", account.GetBalance())
+
+		case 4:
+			transactions := account.GetTransactions()
+
+			if len(transactions) == 0 {
+				fmt.Println("No transactions")
+			}
+
+			for _, transaction := range transactions {
+				fmt.Println(transaction)
+			}
+
+		case 0:
+			return
+
+		default:
+			fmt.Println("Unknown option")
+		}
 	}
 }
