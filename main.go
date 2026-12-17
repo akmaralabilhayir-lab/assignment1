@@ -1,0 +1,96 @@
+package main
+
+import (
+	"fmt"
+	"github.com/akmaralabilhayir-lab/assignment1/library"
+)
+
+func main() {
+	lib := library.NewLibrary()
+	libraryMenu(lib)
+}
+
+func libraryMenu(lib *library.Library) {
+	for {
+		fmt.Println("\nLibrary Management System")
+		fmt.Println("1. Add book")
+		fmt.Println("2. Borrow book")
+		fmt.Println("3. Return book")
+		fmt.Println("4. List available books")
+		fmt.Println("0. Back")
+
+		var choice int
+		fmt.Print("Choose an option: ")
+		fmt.Scan(&choice)
+
+		switch choice {
+		case 1:
+			var id, title, author string
+
+			fmt.Print("Book ID: ")
+			fmt.Scan(&id)
+
+			fmt.Print("Title: ")
+			fmt.Scan(&title)
+
+			fmt.Print("Author: ")
+			fmt.Scan(&author)
+
+			book := library.Book{
+				ID:     id,
+				Title:  title,
+				Author: author,
+			}
+
+			err := lib.AddBook(book)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book added")
+			}
+
+		case 2:
+			var id string
+
+			fmt.Print("Book ID: ")
+			fmt.Scan(&id)
+
+			err := lib.BorrowBook(id)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book borrowed")
+			}
+
+		case 3:
+			var id string
+
+			fmt.Print("Book ID: ")
+			fmt.Scan(&id)
+
+			err := lib.ReturnBook(id)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book returned")
+			}
+
+		case 4:
+			books := lib.ListAvailableBooks()
+
+			if len(books) == 0 {
+				fmt.Println("No available books")
+			}
+
+			for _, book := range books {
+				fmt.Printf("%s: %s by %s\n", book.ID, book.Title, book.Author)
+			}
+
+		case 0:
+			return
+
+		default:
+			fmt.Println("Unknown option")
+		}
+	}
+}
