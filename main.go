@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/akmaralabilhayir-lab/assignment1/bank"
+	"github.com/akmaralabilhayir-lab/assignment1/company"
 	"github.com/akmaralabilhayir-lab/assignment1/library"
 	"github.com/akmaralabilhayir-lab/assignment1/shapes"
 )
@@ -21,7 +22,8 @@ func main() {
 		fmt.Println("\nAssignment 1")
 		fmt.Println("1. Library")
 		fmt.Println("2. Shapes")
-		fmt.Println("3. Bank")
+		fmt.Println("3. Company")
+		fmt.Println("4. Bank")
 		fmt.Println("0. Exit")
 
 		var choice int
@@ -34,6 +36,8 @@ func main() {
 		case 2:
 			showShapes()
 		case 3:
+			showCompany()
+		case 4:
 			bankMenu(account)
 		case 0:
 			return
@@ -222,4 +226,31 @@ func bankMenu(account *bank.BankAccount) {
 			fmt.Println("Unknown option")
 		}
 	}
+}
+
+func showCompany() {
+	c := company.NewCompany()
+
+	fullTime := company.FullTimeEmployee{
+		ID:            1,
+		Name:          "Akmaral",
+		MonthlySalary: 300000,
+	}
+
+	partTime := company.PartTimeEmployee{
+		ID:          2,
+		Name:        "Aldina",
+		HourlyRate:  2000,
+		HoursWorked: 80,
+	}
+
+	if err := c.AddEmployee(fullTime.ID, fullTime); err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	if err := c.AddEmployee(partTime.ID, partTime); err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	c.ListEmployees()
 }

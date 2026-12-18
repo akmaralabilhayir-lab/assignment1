@@ -38,7 +38,7 @@ func (l *Library) BorrowBook(id string) error {
 	}
 
 	if book.IsBorrowed {
-		return fmt.Errorf("boook woth ID %s is already borrowed", id)
+		return fmt.Errorf("boook with ID %s is already borrowed", id)
 	}
 
 	book.IsBorrowed = true
